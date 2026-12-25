@@ -40,7 +40,8 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
         look.style.transform = `translate(${dx / d * far * 16}px, ${dy / d * far * (dy > 0 ? 12 : 7)}px)`;
       });
     });
-    const blink = () => { c.classList.add("blink"); setTimeout(() => c.classList.remove("blink"), 110); };
+    let shut = 0;
+    const blink = () => { c.classList.add("blink"); clearTimeout(shut); shut = setTimeout(() => c.classList.remove("blink"), 110); };
     c.addEventListener("click", blink);
     (function again() { setTimeout(() => { blink(); again(); }, 3500 + Math.random() * 5000); })();
   }

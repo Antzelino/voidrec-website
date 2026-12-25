@@ -53,11 +53,13 @@
     <p class="facts">An unofficial project, <a href="#riot">not endorsed by Riot Games</a>.</p>
     <p class="started" role="status" hidden>Downloading. Windows may warn you when you open it: <a href="#install">here is what to click</a>.</p>
   </div>
-  <!-- Voidrec's icon (voidrec/icon.py in the app), with an eye that follows the mouse -->
+  <!-- Voidrec's icon (voidrec/icon.py in the app), with an eye that follows the mouse and blinks. The lid is a gold bar that slides
+       down over the eye: it must be taller than the eye, or the top of the eye shows above it when it is shut. It is cut round 8
+       higher than the eye, so that the eye's lower rim stays as a line: a shut eye, not a missing one -->
   <svg class="creature" viewBox="0 0 256 256" aria-hidden="true" focusable="false">
     <defs>
       <clipPath id="eye"><circle cx="128" cy="148" r="58"/></clipPath>
-      <clipPath id="lid"><circle cx="128" cy="148" r="60"/></clipPath>
+      <clipPath id="lid"><circle cx="128" cy="140" r="58"/></clipPath>
     </defs>
     <path class="head" d="M36 34Q62 80 100 82Q128 74 156 82Q194 80 220 34Q240 98 208 126Q230 224 128 224Q26 224 48 126Q16 98 36 34Z"/>
     <g clip-path="url(#eye)">
@@ -67,8 +69,9 @@
         <circle class="red" cx="128" cy="148" r="38"/>
         <circle class="glint" cx="144" cy="132" r="11"/>
       </g>
+      <rect class="lid edge" x="60" y="121" width="136" height="12"/>
     </g>
-    <g clip-path="url(#lid)"><rect class="lid" x="60" y="33" width="136" height="100"/></g>
+    <g clip-path="url(#lid)"><rect class="lid" x="60" y="0" width="136" height="133"/></g>
   </svg>
 </section>
 
