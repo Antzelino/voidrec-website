@@ -46,10 +46,11 @@ h1 { margin: 0; font-size: clamp(40px, 7vw, 68px); line-height: 1.04; font-weigh
 .facts a:hover { color: var(--text); }
 .started { margin-top: 10px; padding: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 14px; }
 
-/* the creature. Its eye is half shut; point at Download and it is wide open and red, as while a game is recorded */
+/* the creature. Its eye is half shut; point at Download and it is wide open and red, as while a game is recorded.
+   The lid and the pupil are both gold: a dark edge, behind the lid until it moves, keeps them apart in a blink */
 .creature { flex: none; width: clamp(150px, 27vw, 300px); height: auto; overflow: visible; }
 .creature .head, .creature .lid { fill: var(--accent); }
-.creature .socket, .creature .glint { fill: var(--bg); }
+.creature .socket, .creature .glint, .creature .edge { fill: var(--bg); }
 .creature .pupil { fill: var(--accent); }
 .creature .red { fill: var(--red); }
 .creature .red, .creature .glint, .creature .pupil { transform-box: fill-box; transform-origin: center; transition: transform .22s ease-out; }
@@ -60,6 +61,7 @@ h1 { margin: 0; font-size: clamp(40px, 7vw, 68px); line-height: 1.04; font-weigh
 .creature.awake .red, .creature.awake .glint { transform: none; }
 .creature.awake .pupil { transform: scale(0); }
 .creature.blink .lid { transform: translateY(74px); transition-duration: .07s; }
+.creature.blink .edge { transform: translateY(86px); }
 
 /* the app in use */
 figure { margin: 0; }
