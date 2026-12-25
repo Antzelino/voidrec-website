@@ -12,9 +12,12 @@ publishes the `main` branch as it is: push a change and it is online a minute la
 | `404.html` | Shown for an address that doesn't exist |
 | `style.css`, `site.js` | The looks; the demo video, the creature's eye and the timeline strip |
 | `img/`, `video/` | Pictures and the demo |
+| `.github/` | Puts Voidrec's newest version and its date on the front page, a few hours after a release |
 
 **The download button** always gets the newest release (`releases/latest/download/voidrec.exe`), so a new version needs no
-change here. Change by hand when they change: the size (19 MB) and the figures under "In numbers".
+change here. Change by hand when they change: the size (19 MB) and the GB per hour under "What it does".
+
+**The words** are Jino's: "I", relaxed, thoughts in brackets, and no slogans or neat rows of three.
 
 **Keep:**
 - both Riot notices in the footer and on the legal page (their rules ask for them), and no Riot logos;

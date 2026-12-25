@@ -6,20 +6,20 @@
 <!-- nothing on this site is loaded from anywhere else: no fonts, no trackers, no embeds. The browser enforces it. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Voidrec · You play. It records.</title>
-<meta name="description" content="A small Windows app that records every League of Legends game you play by itself, and lets you jump straight to your kills and turn them into clips. Free. Unofficial, not endorsed by Riot Games.">
+<title>Voidrec · A straightforward recorder for League of Legends</title>
+<meta name="description" content="Records every League of Legends game you play, by itself, and marks your kills, deaths and multikills so you can find that one fight and clip it. Free, for Windows. Unofficial, not endorsed by Riot Games.">
 <link rel="canonical" href="https://antzelino.github.io/voidrec-website/">
 <meta name="theme-color" content="#151517">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Voidrec">
-<meta property="og:title" content="Voidrec · You play. It records.">
-<meta property="og:description" content="Records every game by itself. Click a kill to watch it, clip it, drop it in the chat.">
+<meta property="og:title" content="Voidrec · A straightforward recorder for your League games">
+<meta property="og:description" content="It records every game by itself and marks your kills, so you don't have to search through a 30 minute video to find that one fight.">
 <meta property="og:url" content="https://antzelino.github.io/voidrec-website/">
 <meta property="og:image" content="https://antzelino.github.io/voidrec-website/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Voidrec's gold one-eyed creature next to the words: You play. It records.">
+<meta property="og:image:alt" content="Voidrec's gold one-eyed creature, the words: A straightforward recorder for your League games, and a picture of the app.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
@@ -43,14 +43,15 @@
 
 <section class="wrap hero" aria-labelledby="h-hero">
   <div class="say">
-    <h1 id="h-hero">You play.<br>It records.</h1>
-    <p class="lead">Voidrec records every League of Legends game by itself and marks your kills, deaths, assists and multikills. Click one to watch it, clip it, and drop it in the chat.</p>
+    <h1 id="h-hero">A straightforward recorder for your League games</h1>
+    <p class="lead">Voidrec records every League of Legends game you play, by itself. Your kills, deaths and multikills are marked, so you don't have to search through a 30 minute video to find that one fight.</p>
     <div class="get">
       <a class="btn primary" data-get data-mark="multikill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">Download for Windows</a>
-      <a class="btn" href="#install">How to install</a>
+      <a href="#install">How to install</a>
     </div>
-    <p class="facts">voidrec.exe · 19 MB · Windows 10 and 11 · free</p>
-    <p class="facts">An unofficial project, <a href="#riot">not endorsed by Riot Games</a>.</p>
+    <!-- the version and its date are kept up to date by .github/workflows/version.yml -->
+    <p class="facts"><span id="version">v0.72</span>, <time id="released" datetime="2026-12-23">23 December 2026</time> · 19 MB · Windows 10 and 11 · free</p>
+    <p class="facts">Made by <a href="https://jino.dev">Jino</a>. Unofficial, <a href="#riot">not endorsed by Riot Games</a>.</p>
     <p class="started" role="status" hidden>Downloading. Windows may warn you when you open it: <a href="#install">here is what to click</a>.</p>
   </div>
   <!-- Voidrec's icon (voidrec/icon.py in the app), with an eye that follows the mouse and blinks. The lid is a gold bar that slides
@@ -84,56 +85,47 @@
     </video>
     <figcaption>
       <button type="button" id="demoBtn" class="btn sm" hidden>Play</button>
-      <span>From the quadra to the chat in 15 seconds. This is the real app; player names and chat are blurred.</span>
+      <span>My quadra with Jarvan, from the game to a clip in 15 seconds. (Names and chat are blurred.)</span>
     </figcaption>
   </figure>
 </section>
 
-<section class="wrap" id="does" aria-labelledby="h-does">
-  <h2 id="h-does">What it does</h2>
-  <div class="cards">
-    <article data-mark="kill" data-label="Records by itself">
-      <img src="img/records.webp" width="1080" height="600" loading="lazy" alt="The corner of Voidrec's window: a red dot and the words Recording Kai'Sa, ARAM Mayhem, under the list of earlier games.">
-      <h3>Records by itself</h3>
-      <p>Every game and every mode, from the loading screen to the end screen. You get a notification when it is saved.</p>
-    </article>
-    <article data-mark="kill" data-label="Jumps to the moment">
-      <img src="img/events.webp" width="1080" height="600" loading="lazy" alt="The Events list. The row 13:24, Jarvan IV: Quadra Kill, is highlighted and shows a Clip button.">
-      <h3>Jumps to the moment</h3>
-      <p>Your kills, deaths, assists and multikills are on a timeline and in a list. Click one and it plays from just before.</p>
-    </article>
-    <article data-mark="kill" data-label="Clips in a few clicks">
-      <img src="img/clip.webp" width="1080" height="600" loading="lazy" alt="The timeline with a stretch marked in gold, and under it the New clip panel with start, end, name, quality and the Create clip button.">
-      <h3>Clips in a few clicks</h3>
-      <p>Trim to the exact frame, or ask for a file under 10 MB. Then drag it straight into the chat.</p>
-    </article>
+<section class="wrap" id="why" aria-labelledby="h-why">
+  <h2 id="h-why">Why I made this</h2>
+  <div class="story">
+    <p>I play a lot of League of Legends, and I wanted to record my games so I could clip the good moments (and review the bad ones). The existing options were either heavy, or recording way more than I needed.</p>
+    <p>So I built my own.</p>
+    <p>I build it together with an AI (Claude). I decide how it should work, and I play my own games with it every day, so if something breaks I'm the first to be annoyed.</p>
+    <p class="sign"><a href="https://jino.dev">Jino</a></p>
   </div>
 </section>
 
-<section class="wrap" id="doesnt" aria-labelledby="h-doesnt">
-  <h2 id="h-doesnt">What it doesn't do</h2>
-  <ul class="nots">
-    <li data-mark="death" data-label="No setup"><b>No setup.</b> No OBS, no account, no ads. One file that runs in the background.</li>
-    <li data-mark="death" data-label="No uploads"><b>No uploads.</b> Your games stay on your PC, in a folder you choose.</li>
-    <li data-mark="death" data-label="Not your desktop"><b>Not your desktop.</b> It films the League window only, with only the game's own sound. No music, no Discord, no voice chat.</li>
-    <li data-mark="death" data-label="No overlay"><b>No overlay.</b> Nothing is drawn over your game, and it gives you no advantage in it.</li>
-    <li data-mark="death" data-label="No reading the game's memory"><b>No reading the game's memory.</b> The events come from League's own local interface for apps like this.</li>
-    <li data-mark="death" data-label="No full disk"><b>No full disk.</b> Keep everything, the latest games, or a number of GB. Your clips are never cleaned up.</li>
+<section class="wrap" id="does" aria-labelledby="h-does">
+  <h2 id="h-does">What it does</h2>
+  <!-- one picture with three notes. The lines are drawn on the picture's own pixels (2040 x 1080, and 90 below it), so they fit at any
+       width. On a phone the picture would be too small to read: there each note has a cut-out of its own -->
+  <div class="shot">
+    <img src="img/window.webp" width="2040" height="1080" loading="lazy" alt="Voidrec's window: the list of games on the left, a game's video and its events, the timeline with the stretch around a quadra kill marked in gold, and the New clip panel.">
+    <svg viewBox="0 0 2040 1170" aria-hidden="true" focusable="false">
+      <path d="M320 912V1130H3V1170"/><path d="M1286 843V1130H683V1170"/><path d="M1809 702V1130H1363V1170"/>
+      <circle cx="320" cy="912" r="10"/><circle cx="1286" cy="843" r="10"/><circle cx="1809" cy="702" r="10"/>
+    </svg>
+  </div>
+  <ul class="notes">
+    <li data-mark="kill" data-label="Every game">
+      <img src="img/records.webp" width="1080" height="600" loading="lazy" alt="The corner of Voidrec's window: a red dot and the words Recording Kai'Sa, ARAM Mayhem, under the list of earlier games.">
+      <p>Every game ends up here by itself, all modes. You get a notification when it's saved.</p>
+    </li>
+    <li data-mark="kill" data-label="The whole game on one line">
+      <img src="img/timeline.webp" width="748" height="272" loading="lazy" alt="The timeline: coloured marks for kills, deaths and assists, and a gold 4 for the quadra kill.">
+      <p>The whole game on one line (yes, the deaths too). Click a mark and it plays from just before.</p>
+    </li>
+    <li data-mark="kill" data-label="A clip">
+      <img src="img/clip.webp" width="1080" height="600" loading="lazy" alt="The timeline with a stretch marked in gold, and under it the New clip panel with start, end, name, quality and the Create clip button.">
+      <p>This is a clip. Drag the gold edges until it fits, ask for under 10 MB if it's for Discord, and drag the file into the chat.</p>
+    </li>
   </ul>
-</section>
-
-<section class="wrap" id="numbers" aria-labelledby="h-numbers">
-  <h2 id="h-numbers">In numbers</h2>
-  <dl class="spec">
-    <div><dt>Size</dt><dd>19 MB, one file</dd></div>
-    <div><dt>Price</dt><dd>free</dd></div>
-    <div><dt>Windows</dt><dd>10 (version 2004 or newer) and 11</dd></div>
-    <div><dt>Graphics card</dt><dd>NVIDIA, AMD or Intel</dd></div>
-    <div><dt>Picture</dt><dd>the size you play at, 30 fps</dd></div>
-    <div><dt>Disk space</dt><dd>about 2 GB an hour at 1080p</dd></div>
-    <div><dt>Frames lost</dt><dd>none with a frame limit and some headroom</dd></div>
-    <div><dt>At 100% GPU</dt><dd>1-7% fewer (RTX 3070, 144 Hz)</dd></div>
-  </dl>
+  <p class="quiet">An hour of playing takes about 2.3 GB at 1080p, and about 4 GB at 1440p. (Measured on my own ARAM games. The ones in the pictures are bigger, because I record mine at 50 fps and a higher quality.)</p>
 </section>
 
 <section class="wrap" id="install" aria-labelledby="h-install">
@@ -141,21 +133,19 @@
   <ol class="steps">
     <li>
       <h3>Download and open it</h3>
-      <p>Get <a data-get href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">voidrec.exe</a> and double-click it. Nothing else to install.</p>
+      <p>Get <a data-get data-mark="multikill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">voidrec.exe</a> and double-click it. There's nothing else to install.</p>
     </li>
     <li>
       <h3>If Windows warns you</h3>
-      <p>It may say <q>Windows protected your PC</q>, because Voidrec isn't signed with a paid certificate yet. Click <b>More info</b>, then <b>Run anyway</b>. The <a href="https://github.com/Antzelino/voidrec/releases/latest">release page</a> has a checksum if you want to compare the file first.</p>
+      <p>On the blue <q>Windows protected your PC</q> screen, click <b>More info</b>, then <b>Run anyway</b>. Defender may block the download as a virus too: allow it in <i>Windows Security &gt; Protection history</i>, then download it again. The <a href="https://github.com/Antzelino/voidrec/releases/latest">release page</a> has a checksum if you want to compare the file first.</p>
     </li>
     <li>
       <h3>Play</h3>
       <p>Choose <b>Install</b>, or <b>Keep running from here</b>. Both record. To try it, play a minute of Practice Tool and quit: a <q>Game saved</q> notification pops up.</p>
     </li>
   </ol>
-  <div class="get">
-    <a class="btn primary" data-get data-mark="multikill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">Download for Windows</a>
-  </div>
-  <p class="quiet">When there is a new version Voidrec says so, and installs it when you press Update. To remove it: Windows' <i>Settings &gt; Apps</i>. Your videos stay.</p>
+  <p class="after">I only have an NVIDIA card. AMD and Intel should work too, but I haven't been able to try it. If you have one, <a href="https://github.com/Antzelino/voidrec/issues">tell me how it went</a> (also if it went fine).</p>
+  <p class="quiet">When there's a new version Voidrec says so, and installs it when you press Update. If you don't want it anymore, remove it in Windows' <i>Settings &gt; Apps</i>. Your videos stay.</p>
 </section>
 
 <section class="wrap" id="questions" aria-labelledby="h-questions">
@@ -163,32 +153,38 @@
   <div class="faq">
     <details data-mark="assist" data-label="Does it slow my game down?">
       <summary>Does it slow my game down?</summary>
-      <p>Barely. Your graphics card's video encoder does the recording. Windows itself takes a small share as soon as anything films a window: with a frame-rate limit set in League and some headroom on the card you lose no frames, with the card at 100% expect a few percent.</p>
+      <p>Barely. Your graphics card has a separate part just for recording video, and that does the work. Windows itself takes a little as soon as anything films a window, though. With a frame limit set in League and some room left on your card you lose no frames. If your card is already at 100%, expect to lose a few percent.</p>
     </details>
-    <details data-mark="assist" data-label="Is this allowed?">
-      <summary>Is this allowed? Can it get me banned?</summary>
-      <p>Voidrec doesn't touch the game. It films the window like any screen recorder, and reads what happened from League's local <a href="https://developer.riotgames.com/docs/lol#game-client-api">Live Client Data API</a>, which Riot offers for this. If you leave before the game says who won, it asks your League client, on your PC, for that result.</p>
-      <p>It changes nothing in the game and gives no advantage. But Voidrec isn't made or approved by Riot Games, so this describes how it works; it isn't a promise from them.</p>
+    <details data-mark="assist" data-label="Can I get banned for this?">
+      <summary>Can I get banned for this?</summary>
+      <p>I use it on my own account in every game, so I hope not. It doesn't touch the game: it films the window like any recorder, and gets the kills from <a href="https://developer.riotgames.com/docs/lol#game-client-api">something Riot made for apps like this</a>. But Riot hasn't approved it, so I can't promise anything in their name.</p>
+      <p>It doesn't read the game's memory, it doesn't put anything on top of your game, and it gives you no advantage. If you leave before the game says who won, it asks your League client (on your PC) for the result.</p>
     </details>
-    <details data-mark="assist" data-label="Does it upload anything?">
-      <summary>Does it upload anything?</summary>
-      <p>No. It only downloads: champion and monster pictures for its window, and once a day it asks GitHub whether there is a newer version. More in <a href="legal.html">Privacy and legal</a>.</p>
+    <details data-mark="assist" data-label="What does it record?">
+      <summary>What exactly does it record?</summary>
+      <p>The League window and the game's own sound, from the loading screen to the end screen. Nothing else, so no desktop, no Discord, no music, and nobody hears what you said about your jungler.</p>
+    </details>
+    <details data-mark="assist" data-label="Does anything leave my PC?">
+      <summary>Does anything leave my PC?</summary>
+      <p>Not your games. There's no account and there are no ads. Voidrec goes online for two things: to get the pictures of champions and monsters, and once a day to ask GitHub if there's a newer version. The details are in <a href="legal.html">Privacy and legal</a>.</p>
     </details>
     <details data-mark="assist" data-label="Where are my videos?">
-      <summary>Where are my videos?</summary>
-      <p>In <code>Videos\voidrec</code>, as normal .mp4 files. You can choose another folder or drive in Settings, and Voidrec moves them there.</p>
+      <summary>Where are my videos, and will they fill my disk?</summary>
+      <p>They're in <code>Videos\voidrec</code>, as normal .mp4 files. You can choose another folder or drive in Settings, and Voidrec moves them there.</p>
+      <p>It keeps everything until you say otherwise. In Settings you can tell it to keep only the latest games, or only so many GB. It never cleans up your clips.</p>
     </details>
     <details data-mark="assist" data-label="My antivirus doesn't like it">
       <summary>My antivirus doesn't like it. Is it safe?</summary>
-      <p>Some antivirus programs distrust any unsigned program that is packed into a single file. You can read <a href="https://github.com/Antzelino/voidrec">the code</a>, and GitHub builds each release from it. The one ready-made part inside is the video tool ffmpeg, whose source is on the <a href="https://github.com/Antzelino/voidrec/releases">releases page</a>. Only download Voidrec from here or from its GitHub page.</p>
+      <p>Some antivirus programs don't trust a program that isn't signed with a paid certificate, and even less when it's packed into a single file. Voidrec is both. You don't have to take my word for it: you can read <a href="https://github.com/Antzelino/voidrec">the code</a>, and GitHub builds each release from it. The one ready-made part inside is ffmpeg, the video tool, and its source is on the <a href="https://github.com/Antzelino/voidrec/releases">releases page</a>. Just don't download Voidrec from anywhere else than here or GitHub.</p>
     </details>
-    <details data-mark="assist" data-label="Does it work on a Mac?">
-      <summary>Does it work on a Mac, or for other games?</summary>
-      <p>No. Windows and League of Legends only.</p>
+    <details data-mark="assist" data-label="Will it work on my PC?">
+      <summary>Will it work on my PC?</summary>
+      <p>With Windows 11, or Windows 10 (version 2004 or newer), it should. You don't need OBS or anything else. There's no Mac version, and it only does League.</p>
     </details>
     <details data-mark="assist" data-label="Something went wrong">
       <summary>Something went wrong. Where do I tell you?</summary>
-      <p>Right-click Voidrec's icon in the taskbar corner and choose <i>Save logs for support</i>. That makes one zip with the logs and a description of your PC: no videos, no player names. Then <a href="https://github.com/Antzelino/voidrec/issues">open an issue on GitHub</a> and attach it. Issues are public.</p>
+      <p>Right-click Voidrec's icon in the taskbar corner and choose <i>Save logs for support</i>. That makes one zip with the logs and a description of your PC (no videos, no player names). Then <a href="https://github.com/Antzelino/voidrec/issues">open an issue on GitHub</a> and attach it. Issues are public.</p>
+      <p>No GitHub account? A Discord server is coming soon.</p>
     </details>
   </div>
 </section>
@@ -203,6 +199,7 @@
       <a href="https://github.com/Antzelino/voidrec/issues">Report a problem</a>
       <a href="https://github.com/Antzelino/voidrec">GitHub</a>
       <a href="legal.html">Privacy and legal</a>
+      <span>Discord: coming soon</span>
     </nav>
     <p id="riot">Voidrec isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
     <p>Voidrec was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>

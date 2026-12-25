@@ -57,7 +57,7 @@ if (matchMedia("(hover: hover) and (min-width: 701px)").matches) {
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const whole = () => html.scrollHeight;
   // things side by side on the page are side by side here too, a little apart
-  const place = el => { const r = el.getBoundingClientRect(); return clamp((r.top + scrollY + r.height / 2 + r.left * .07) / whole(), .004, .996); };
+  const place = el => { const r = el.getBoundingClientRect(); return clamp((r.top + scrollY + r.height / 2 + r.left * .12) / whole(), .004, .996); };
 
   marks.forEach((el, i) => {
     const a = document.createElement("a"); a.href = "#"; a.style.setProperty("--c", `var(--${el.dataset.mark})`); a.setAttribute("aria-label", el.dataset.label);
