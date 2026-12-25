@@ -143,7 +143,7 @@ body.stripped { padding-bottom: var(--strip); }
   .hero { padding-top: 40px; padding-bottom: 40px; flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
   .creature { width: 112px; }
   .lead { font-size: 18px; }
-  .show video { aspect-ratio: 1575 / 1080; }
+  .show video { aspect-ratio: 1464 / 1080; object-fit: cover; object-position: right; }   /* without the games list */
   .cards, .nots, .spec { grid-template-columns: 1fr; }
   .cards article:last-child { display: block; }
   .cards article:last-child img { border-right: 0; border-bottom: 1px solid var(--line); }
