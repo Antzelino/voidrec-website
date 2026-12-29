@@ -1,9 +1,9 @@
 /* Voidrec's own look (web/style.css in the app): flat, neutral, one accent colour used sparingly, and the event colours
-   carry the meaning: green = what it does, blue = help, gold = get it. No fonts to download. */
+   carry the meaning: green = what it does and get it, blue = help. No fonts to download. */
 :root {
   --bg: #151517; --panel: #1c1c1f; --panel2: #242428; --line: #323238; --line2: #4a4a52;
   --text: #d9d9dc; --muted: #9a9aa3; --accent: #c8aa6e;
-  --kill: #5cb676; --multikill: #e0a63c; --assist: #5aa5d2; --red: #e5484d;
+  --kill: #5cb676; --assist: #5aa5d2; --red: #e5484d;
   --mono: Consolas, "Cascadia Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --strip: 44px;
 }

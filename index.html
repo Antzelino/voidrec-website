@@ -46,7 +46,7 @@
     <h1 id="h-hero">A straightforward recorder for your League games</h1>
     <p class="lead">Voidrec records every League of Legends game you play, by itself. Your kills, deaths and multikills are marked, so you don't have to search through a 30 minute video to find that one fight.</p>
     <div class="get">
-      <a class="btn primary" data-get data-mark="multikill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">Download for Windows</a>
+      <a class="btn primary" data-get data-mark="kill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">Download for Windows</a>
       <a href="#install">How to install</a>
     </div>
     <!-- the version and its date are kept up to date by .github/workflows/version.yml -->
@@ -79,7 +79,7 @@
 <section class="wrap show" aria-label="Voidrec in use">
   <figure>
     <video id="demo" controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/demo.jpg"
-      aria-label="A penta kill with Shaco. Voidrec recorded it: a notification says the game is saved. In Voidrec's window, a click on the gold 5 on the timeline plays the fight. A click on Clip marks that stretch, it gets the name Penta and a limit of 10 MB, and Copy file puts it on the clipboard, ready to paste into Discord. Then why to use it: no OBS and nothing to set up, it films only the game, your games stay on your PC, and you decide how much disk it uses.">
+      aria-label="A penta kill with Shaco. Voidrec recorded it: a notification says the game is saved. In Voidrec's window, a click on the green 5 on the timeline plays the fight. A click on Clip marks that stretch, it gets the name Penta and a limit of 10 MB, and Copy file puts it on the clipboard, ready to paste into Discord. Then why to use it: no OBS and nothing to set up, it films only the game, your games stay on your PC, and you decide how much disk it uses.">
       <source src="video/demo-small.mp4" type="video/mp4" media="(max-width: 700px)">
       <source src="video/demo.mp4" type="video/mp4">
     </video>
@@ -105,10 +105,10 @@
   <!-- one picture with three notes. The lines are drawn on the picture's own pixels (2040 x 1080, and 90 below it), so they fit at any
        width. On a phone the picture would be too small to read: there each note has a cut-out of its own -->
   <div class="shot">
-    <img src="img/window.webp" width="2040" height="1080" loading="lazy" alt="Voidrec's window: the list of games on the left, a game's video and its events, the timeline with the stretch around a quadra kill marked in gold, and the New clip panel.">
+    <img src="img/window.webp" width="2040" height="1080" loading="lazy" alt="Voidrec's window: the list of games on the left, a game's video and its events, the timeline with the stretch around a penta kill marked in gold, and the New clip panel.">
     <svg viewBox="0 0 2040 1170" aria-hidden="true" focusable="false">
-      <path d="M320 912V1130H3V1170"/><path d="M1286 843V1130H683V1170"/><path d="M1809 702V1130H1363V1170"/>
-      <circle cx="320" cy="912" r="10"/><circle cx="1286" cy="843" r="10"/><circle cx="1809" cy="702" r="10"/>
+      <path d="M320 912V1130H3V1170"/><path d="M1286 843V1130H683V1170"/><path d="M1809 731V1130H1363V1170"/>
+      <circle cx="320" cy="912" r="10"/><circle cx="1286" cy="843" r="10"/><circle cx="1809" cy="731" r="10"/>
     </svg>
   </div>
   <ul class="notes">
@@ -117,11 +117,11 @@
       <p>Every game ends up here by itself, all modes. You get a notification when it's saved.</p>
     </li>
     <li data-mark="kill" data-label="The whole game on one line">
-      <img src="img/timeline.webp" width="748" height="272" loading="lazy" alt="The timeline: coloured marks for kills, deaths and assists, and a gold 4 for the quadra kill.">
+      <img src="img/timeline.webp" width="748" height="322" loading="lazy" alt="The timeline: green marks for kills, red for deaths and blue for assists. A multikill is one green mark with a number: a 4 for the quadra kill, a 5 for the penta.">
       <p>The whole game on one line (yes, the deaths too). Click a mark and it plays from just before.</p>
     </li>
     <li data-mark="kill" data-label="A clip">
-      <img src="img/clip.webp" width="1080" height="600" loading="lazy" alt="The timeline with a stretch marked in gold, and under it the New clip panel with start, end, name, quality and the Create clip button.">
+      <img src="img/clip.webp" width="1080" height="506" loading="lazy" alt="The timeline with a stretch marked in gold, and under it the New clip panel with start, end, name, quality and the Create clip button.">
       <p>This is a clip. Drag the gold edges until it fits, ask for under 10 MB if it's for Discord, and drag the file into the chat.</p>
     </li>
   </ul>
@@ -133,7 +133,7 @@
   <ol class="steps">
     <li>
       <h3>Download and open it</h3>
-      <p>Get <a data-get data-mark="multikill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">voidrec.exe</a> and double-click it. There's nothing else to install.</p>
+      <p>Get <a data-get data-mark="kill" data-label="Download" href="https://github.com/Antzelino/voidrec/releases/latest/download/voidrec.exe">voidrec.exe</a> and double-click it. There's nothing else to install.</p>
     </li>
     <li>
       <h3>If Windows warns you</h3>
