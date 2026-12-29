@@ -8,13 +8,14 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* ------------------------------------------------ 1. the demo */
 {
-  const v = $("#demo"), b = $("#demoBtn");
+  const v = $("#demo"), b = $("#demoBtn"), s = $("#soundBtn");
   let byHand = calm.matches;                                   // stopped by the visitor (or their system): never start it again by itself
   const show = () => { b.textContent = v.paused ? "Play" : "Pause"; };
   const play = () => v.play().catch(show);
-  v.controls = false; b.hidden = false; show();               // (without scripts the video has the browser's own controls)
+  v.controls = false; b.hidden = s.hidden = false; show();               // (without scripts the video has the browser's own controls)
   const toggle = () => { byHand = !v.paused; v.paused ? play() : v.pause(); };
   b.onclick = v.onclick = toggle;
+  s.onclick = () => { v.muted = !v.muted; s.textContent = v.muted ? "Sound on" : "Sound off"; if (!v.muted && v.paused) toggle(); };   // (it starts without sound: browsers want that)
   v.addEventListener("play", show); v.addEventListener("pause", show);
   new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) v.pause(); else if (!byHand) play();

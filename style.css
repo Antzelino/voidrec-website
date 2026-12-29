@@ -65,9 +65,11 @@ h1 { margin: 0; font-size: clamp(34px, 4.6vw, 50px); line-height: 1.12; font-wei
 
 /* the app in use */
 figure { margin: 0; }
-.show video { display: block; width: 100%; height: auto; aspect-ratio: 2040 / 1080; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
+.show video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--panel); box-shadow: 0 0 0 1px var(--line); }
 figcaption { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; color: var(--muted); }
 #demoBtn { min-width: 62px; }
+#soundBtn { min-width: 84px; }
+figcaption .btn { flex: none; }
 
 /* sections */
 section.wrap[id] { padding-top: 88px; }
@@ -139,7 +141,8 @@ body.stripped { padding-bottom: var(--strip); }
   .hero { padding-top: 40px; padding-bottom: 40px; flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
   .creature { width: 112px; }
   .lead { font-size: 18px; }
-  .show video { aspect-ratio: 1464 / 1080; object-fit: cover; object-position: right; }   /* without the games list */
+  figcaption { flex-wrap: wrap; }
+  figcaption span { flex: 1 1 100%; }
   .shot { display: none; }
   .notes { grid-template-columns: 1fr; gap: 28px; padding: 0; }
   .notes li { padding: 0; }

@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#101012;color:#e4e4e7;font-family:"Segoe UI";position:relative}
+.sc{position:absolute;inset:0;opacity:0}
+#bg{position:absolute;inset:0;background:radial-gradient(1300px 800px at 50% 42%,#1f1f23,#101012 75%)}
+#game img{position:absolute;inset:0;width:1920px;height:1080px}#dim{position:absolute;inset:0;background:#0b0b0d;opacity:0}
+.big{font-weight:600;font-size:92px;letter-spacing:-.025em;line-height:1.1}.mid{font-size:40px;color:#a3a3ac;line-height:1.35}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+#win{position:absolute;left:160px;top:184px;width:1600px;height:847px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px #3a3a42,0 40px 110px rgba(0,0,0,.65);background:#151517}
+#win img{position:absolute;left:0;top:0;width:1600px;height:847.06px;transform-origin:0 0;will-change:transform}
+.cap{position:absolute;left:160px;top:48px;opacity:0;width:1600px}.cap b{display:block;font-weight:600;font-size:50px;letter-spacing:-.02em;line-height:1.15}.cap span{display:block;font-size:27px;color:#a3a3ac;margin-top:5px}
+#toast{position:absolute;left:1000px;top:560px;width:760px;height:194px;background:#1f1f1f;border:1px solid #474747;box-shadow:0 30px 80px rgba(0,0,0,.6);padding:34px 36px;display:flex;gap:28px}
+#toast svg{width:92px;height:92px;flex:none}#toast b{font-weight:600;font-size:33px;display:block;color:#fff}#toast p{font-size:29px;color:#a6a6a6;line-height:1.35;margin-top:4px}#toast i{font-style:normal;font-size:23px;color:#8a8a8a;display:block;margin-top:10px}
+#tcap{position:absolute;left:160px;top:470px;width:760px}
+#cur{position:absolute;left:0;top:0;width:44px;height:60px}#ring{position:absolute;width:70px;height:70px;border-radius:50%;border:4px solid #c8aa6e;opacity:0}
+.fact{position:absolute;left:455px;display:flex;align-items:flex-start;gap:42px;opacity:0}.fact u{background:#c8aa6e;width:26px;height:64px;border-radius:3px;flex:none;margin-top:7px}.fact b{display:block;font-weight:600;font-size:52px;letter-spacing:-.02em;line-height:1.15}.fact span{display:block;font-size:29px;color:#a3a3ac;margin-top:4px}
+#legal{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:19px;color:#7d7d86;line-height:1.45}
+#url{font-family:Consolas;font-size:38px;color:#c8aa6e}
+</style><body><div id="bg"></div>
+<div class="sc" id="game"><img id="gimg"><div id="dim"></div><div class="ctr big" id="h1" style="top:415px">Nice penta.</div><div class="ctr big" id="h2" style="top:530px;color:#c8aa6e">Did you record it?</div></div>
+<div class="sc" id="logo"><div id="mark" style="position:absolute;left:810px;top:180px;width:300px;height:300px"></div><div class="ctr big" id="l1" style="top:540px">Voidrec did.</div><div class="ctr mid" id="l2" style="top:668px">It records every League game you play, by itself.</div></div>
+<div class="sc" id="note"><div id="tcap"><div class="big" style="font-size:64px">Your game is saved.</div><div class="mid" style="font-size:33px;margin-top:16px">Every mode, from the loading screen<br>to the end screen.</div></div>
+<div id="toast"><svg id="ticon" viewBox="0 0 256 256"></svg><div><b>Game saved: Shaco</b><p>Win · 41/21/30 · Penta Kill - click to watch it.</p><i>Voidrec</i></div></div></div>
+<div class="sc" id="app"><div class="cap"><b>Your whole game on one line.</b><span>Kills, deaths, assists and multikills are marked for you.</span></div><div class="cap"><b>Click a mark, and it plays.</b><span>No searching through a 30 minute video.</span></div><div class="cap"><b>Press Clip.</b><span>It's already cut around the fight. You can move both ends to the exact frame.</span></div><div class="cap"><b>Small enough for Discord.</b><span>Ask for under 10 MB, copy the file, and paste it in the chat.</span></div>
+<div id="win"><img id="aimg"></div></div>
+<div class="sc" id="why"><div class="fact"><u></u><div><b>No OBS. Nothing to set up.</b><span>One small app that sits in the corner and waits for your next game.</span></div></div><div class="fact"><u></u><div><b>It films only the game.</b><span>Not your desktop, not your music, not your Discord call.</span></div></div><div class="fact"><u></u><div><b>Your games stay on your PC.</b><span>No account and no ads.</span></div></div><div class="fact"><u></u><div><b>You decide how much disk it uses.</b><span>About 1.7 GB an hour at 1080p and normal quality, and it can delete old games for you.</span></div></div></div>
+<div class="sc" id="end"><div id="mark2" style="position:absolute;left:840px;top:170px;width:240px;height:240px"></div><div class="ctr big" style="top:440px;font-size:104px">Voidrec</div><div class="ctr mid" style="top:580px">Free and open source, for Windows 10 and 11.</div><div class="ctr" id="url" style="top:680px"></div>
+<div id="legal">Voidrec isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing<br>Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</div></div>
+<svg id="cur" viewBox="0 0 22 30" style="opacity:0"><path d="M2 1.5v21.2l5-4.7 3.3 7.8 3.9-1.6-3.3-7.7 6.9-.4z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg><div id="ring"></div>
+<script src="scenes.js"></script></body>
